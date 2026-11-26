@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Autoría y la Participación en Derecho Penal — Compendio de Estudio</title>
+<style>
+  :root {
+    --bg-outer: #FAFAF9;
+    --bg-card: #FFFFFF;
+    --text-main: #292524;
+    --text-muted: #57534E;
+    --heading-primary: #0f172a;
+    --heading-accent: #1e3a8a;
+    --border-light: #E9E9E7;
+    --box-def-bg: #F7F6F3;
+    --box-def-border: #37352F;
+    --box-caso-bg: #EFF6FF;
+    --box-caso-border: #BFDBFE;
+    --box-alerta-bg: #FEF2F2;
+    --box-alerta-border: #FECACA;
+    --box-clave-bg: #FFFBEB;
+    --box-clave-border: #FDE68A;
+    --box-ok-bg: #ECFDF5;
+    --box-ok-border: #A7F3D0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-outer);
+    color: var(--text-main);
+    font-size: 18.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Barra Superior Fija */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-light);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .topbar-brand {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    background: #FFFFFF;
+    color: var(--heading-primary);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-nav:hover {
+    background: #F7F6F3;
+    border-color: #D6D3D1;
+  }
+
+  .btn-pdf {
+    background: var(--heading-primary);
+    color: #FFFFFF;
+    border-color: var(--heading-primary);
+  }
+
+  .btn-pdf:hover {
+    background: #1e293b;
+    border-color: #1e293b;
+  }
+
+  /* Drawer Lateral */
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+
+  .drawer-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 340px;
+    max-width: 88vw;
+    height: 100vh;
+    background: #FFFFFF;
+    z-index: 999;
+    box-shadow: -8px 0 28px rgba(0, 0, 0, 0.12);
+    transform: translateX(100%);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-header {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .btn-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--border-light);
+    background: #F7F6F3;
+    color: var(--heading-primary);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drawer-body {
+    padding: 16px 20px 32px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .toc-list {
+    list-style: none;
+  }
+
+  .toc-mod {
+    margin-top: 14px;
+    margin-bottom: 6px;
+  }
+
+  .toc-mod a {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    text-decoration: none;
+    padding: 6px 8px;
+    border-radius: 6px;
+  }
+
+  .toc-mod a:hover {
+    background: #F7F6F3;
+    color: var(--heading-accent);
+  }
+
+  .toc-sub {
+    padding-left: 16px;
+    margin-bottom: 4px;
+  }
+
+  .toc-sub a {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 5px 8px;
+    border-left: 2px solid var(--border-light);
+    border-radius: 0 6px 6px 0;
+  }
+
+  .toc-sub a:hover {
+    background: #EFF6FF;
+    color: var(--heading-accent);
+    border-left-color: var(--heading-accent);
+  }
+
+  /* Contenedor Principal */
+  .container {
+    max-width: 860px;
+    margin: 28px auto 60px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 48px 52px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+  }
+
+  /* Cabecera del Documento */
+  .doc-header {
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+  }
+
+  .doc-discipline {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--heading-accent);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--heading-primary);
+    line-height: 1.25;
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+  }
+
+  .doc-subtitle {
+    font-size: 17px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.55;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #F7F6F3;
+    color: #37352F;
+    border: 1px solid var(--border-light);
+  }
+
+  /* Tipografía y Jerarquía de Encabezados */
+  h2 {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin-top: 48px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #E2E8F0;
+    line-height: 1.3;
+    scroll-margin-top: 76px;
+  }
+
+  h3 {
+    font-size: 1.28rem;
+    font-weight: 800;
+    color: var(--heading-accent);
+    margin-top: 34px;
+    margin-bottom: 14px;
+    line-height: 1.35;
+    scroll-margin-top: 76px;
+  }
+
+  h4 {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin-top: 26px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 16px;
+    text-align: left;
+  }
+
+  strong {
+    font-weight: 700;
+    color: #1c1917;
+  }
+
+  ul, ol {
+    margin: 0 0 18px 24px;
+  }
+
+  li {
+    margin-bottom: 10px;
+    padding-left: 4px;
+  }
+
+  /* Micro-cajas Semánticas */
+  .box-def, .box-caso, .box-alerta, .box-clave, .box-ok {
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 22px 0;
+  }
+
+  .box-def {
+    background: var(--box-def-bg);
+    border: 1px solid var(--border-light);
+    border-left: 4px solid var(--box-def-border);
+  }
+
+  .box-caso {
+    background: var(--box-caso-bg);
+    border: 1px solid var(--box-caso-border);
+  }
+
+  .box-alerta {
+    background: var(--box-alerta-bg);
+    border: 1px solid var(--box-alerta-border);
+  }
+
+  .box-clave {
+    background: var(--box-clave-bg);
+    border: 1px solid var(--box-clave-border);
+  }
+
+  .box-ok {
+    background: var(--box-ok-bg);
+    border: 1px solid var(--box-ok-border);
+  }
+
+  .box-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .box-def .box-label { color: #37352F; }
+  .box-caso .box-label { color: #1E40AF; }
+  .box-alerta .box-label { color: #991B1B; }
+  .box-clave .box-label { color: #92400E; }
+  .box-ok .box-label { color: #065F46; }
+
+  .box-def p:last-child,
+  .box-caso p:last-child,
+  .box-alerta p:last-child,
+  .box-clave p:last-child,
+  .box-ok p:last-child,
+  .box-def ul:last-child,
+  .box-caso ul:last-child,
+  .box-alerta ul:last-child,
+  .box-clave ul:last-child,
+  .box-ok ul:last-child,
+  .box-def ol:last-child,
+  .box-caso ol:last-child,
+  .box-alerta ol:last-child,
+  .box-clave ol:last-child,
+  .box-ok ol:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Rejillas de Comparación */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 22px 0;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--heading-primary);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .card p, .card ul {
+    font-size: 16.5px;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .card ul {
+    margin-left: 18px;
+  }
+
+  /* Diagramas Visuales CSS (Conversión de esquemas ASCII) */
+  .diagram-wrap {
+    background: #FAFAF9;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 24px 0;
+  }
+
+  .diagram-root {
+    background: var(--heading-primary);
+    color: #FFFFFF;
+    font-weight: 800;
+    font-size: 15.5px;
+    text-align: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 0 auto;
+    max-width: 520px;
+  }
+
+  .diagram-subroot {
+    font-size: 13px;
+    font-weight: 500;
+    color: #CBD5E1;
+    display: block;
+    margin-top: 3px;
+  }
+
+  .diagram-connector {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: #64748B;
+    padding: 6px 0;
+    line-height: 1;
+  }
+
+  .diagram-cols-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .diagram-cols-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .diagram-node {
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-top: 3px solid var(--heading-accent);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .diagram-node-title {
+    display: block;
+    font-weight: 800;
+    color: var(--heading-primary);
+    font-size: 14.5px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .diagram-node ul {
+    margin: 0 0 0 16px;
+    font-size: 14.5px;
+  }
+
+  .diagram-node li {
+    margin-bottom: 4px;
+  }
+
+  .diagram-merge {
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    color: #1E3A8A;
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin: 0 auto;
+    max-width: 520px;
+  }
+
+  /* Tablas Responsivas */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    margin: 24px 0;
+    background: #FFFFFF;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 16.5px;
+    line-height: 1.6;
+  }
+
+  th {
+    background: #F7F6F3;
+    color: var(--heading-primary);
+    font-weight: 800;
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Responsive Móvil */
+  @media (max-width: 768px) {
+    .container {
+      margin: 0;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      padding: 28px 20px 48px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+    }
+
+    h3 {
+      font-size: 1.18rem;
+    }
+
+    .diagram-cols-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .grid-2, .grid-3, .diagram-cols-2, .diagram-cols-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Estilos de Impresión / PDF */
+  @media print {
+    .no-print, .topbar, .drawer, .drawer-overlay {
+      display: none !important;
+    }
+
+    body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      font-size: 11.5pt;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 800 !important;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    strong {
+      font-weight: 700 !important;
+    }
+
+    .box-def, .box-caso, .box-alerta, .box-clave, .box-ok,
+    .card, .table-wrap, .diagram-wrap, .grid-2, .grid-3 {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Barra Superior Fija -->
+  <header class="topbar no-print">
+    <div class="topbar-brand">DERECHO PENAL · AUTORÍA Y PARTICIPACIÓN</div>
+    <div class="topbar-actions">
+      <button type="button" class="btn-nav" id="btnOpenDrawer" aria-label="Abrir índice">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        Índice
+      </button>
+      <button type="button" class="btn-nav btn-pdf" id="btnPrintPdf" aria-label="Exportar a PDF">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Overlay y Drawer Lateral -->
+  <div class="drawer-overlay no-print" id="drawerOverlay"></div>
+  <aside class="drawer no-print" id="tocDrawer" aria-label="Índice del documento">
+    <div class="drawer-header">
+      <span class="drawer-title">Índice General</span>
+      <button type="button" class="btn-close" id="btnCloseDrawer" aria-label="Cerrar índice">✕</button>
+    </div>
+    <nav class="drawer-body">
+      <ul class="toc-list">
+        <li class="toc-mod"><a href="#mod-1">§ 1. Fundamentos Dogmáticos e Historia de la Intervención Delictiva</a></li>
+        <li class="toc-sub"><a href="#sub-1-1">1.1 Presupuestos del Sujeto Activo y Evolución Histórica</a></li>
+        <li class="toc-sub"><a href="#sub-1-2">1.2 Análisis Crítico de las Concepciones Doctrinarias de la Autoría</a></li>
+
+        <li class="toc-mod"><a href="#mod-2">§ 2. La Autoría Mediata y el Dominio del Hecho mediante Instrumento</a></li>
+        <li class="toc-sub"><a href="#sub-2-1">2.1 Origen, Estructura y Límites de la Autoría Mediata</a></li>
+        <li class="toc-sub"><a href="#sub-2-2">2.2 Supuestos Dogmáticos de Instrumentación</a></li>
+
+        <li class="toc-mod"><a href="#mod-3">§ 3. La Coautoría y la Ejecución Conjunta del Delito</a></li>
+        <li class="toc-sub"><a href="#sub-3-1">3.1 Elementos Constitutivos y Dominio Funcional</a></li>
+        <li class="toc-sub"><a href="#sub-3-2">3.2 Modalidades y Variantes Dogmáticas de la Coautoría</a></li>
+
+        <li class="toc-mod"><a href="#mod-4">§ 4. La Teoría General de la Participación Delictiva</a></li>
+        <li class="toc-sub"><a href="#sub-4-1">4.1 Presupuestos y Teorías Explicativas de la Participación</a></li>
+        <li class="toc-sub"><a href="#sub-4-2">4.2 Criterios Tipológicos de Clasificación</a></li>
+
+        <li class="toc-mod"><a href="#mod-5">§ 5. Figuras Específicas de Participación e Intervención Post-Delictiva</a></li>
+        <li class="toc-sub"><a href="#sub-5-1">5.1 La Inducción (Instigación)</a></li>
+        <li class="toc-sub"><a href="#sub-5-2">5.2 La Complicidad (Primaria y Secundaria)</a></li>
+        <li class="toc-sub"><a href="#sub-5-3">5.3 El Encubrimiento y su Naturaleza en el Código Penal Federal</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="container">
+
+    <!-- Cabecera Editorial -->
+    <div class="doc-header">
+      <span class="doc-discipline">Derecho Penal · Teoría del Delito y Dogmática Penal</span>
+      <h1>GUÍA DEFINITIVA DE ESTUDIO PARA EXAMEN DE EXCELENCIA: LA AUTORÍA Y LA PARTICIPACIÓN EN DERECHO PENAL</h1>
+      <p class="doc-subtitle">Compendio integral sobre las formas de intervención delictiva, dominio del hecho, autoría mediata, coautoría, participación accesoria, inducción, complicidad y régimen del encubrimiento.</p>
+      <div class="tag-row">
+        <span class="tag">Dominio del Hecho</span>
+        <span class="tag">Autoría Directa y Mediata</span>
+        <span class="tag">Coautoría Funcional</span>
+        <span class="tag">Accesoriedad</span>
+        <span class="tag">Inducción y Complicidad</span>
+        <span class="tag">Encubrimiento (Art. 400 CPF)</span>
+      </div>
+    </div>
+
+    <!-- MÓDULO 1 -->
+    <section id="mod-1">
+      <h2>§ 1. Fundamentos Dogmáticos e Historia de la Intervención Delictiva</h2>
+
+      <p>En la <strong>dogmática penal contemporánea</strong>, la determinación exacta de las <strong>formas de intervención en la concreción del tipo penal</strong> representa uno de los pilares estructurales más decisivos para la realización de la justicia y la efectividad garantista del <strong>Estado de Derecho</strong>. El concepto de <strong>autor</strong> no puede restringirse de forma simplista a aquel individuo que ejecuta la acción típica de propia mano. La complejidad de las dinámicas criminales demuestra que la concreción de un hecho punible suele ser el resultado de aportes articulados entre múltiples sujetos. Discernir rigurosamente entre quién ostenta la <strong>titularidad del hecho</strong> y quién presta una <strong>colaboración secundaria</strong> no es un mero ejercicio de taxonomía académica; es una exigencia imperativa que incide directamente sobre el <strong>principio de legalidad</strong>, la <strong>graduación individualizada de la culpabilidad</strong> y la correcta <strong>determinación judicial de la pena</strong>, evitando tanto lagunas de impunidad como atribuciones de responsabilidad objetiva incompatibles con un <strong>derecho penal de acto</strong>.</p>
+
+      <h3 id="sub-1-1">1.1 Presupuestos del Sujeto Activo y Evolución Histórica</h3>
+
+      <p>Al abordar la figura del <strong>sujeto activo</strong> dentro del estudio de la <strong>tipicidad</strong>, la dogmática penal exige la presencia de presupuestos fundamentales que condicionan formalmente su actuación:</p>
+
+      <ul>
+        <li><strong>Voluntabilidad:</strong> La capacidad de realizar una acción guiada por el control final de la voluntad.</li>
+        <li><strong>Imputabilidad:</strong> La capacidad psíquica de comprender la ilicitud del hecho y de comportarse con arreglo a esa comprensión.</li>
+        <li><strong>Calidad Específica:</strong> Las características o condiciones personales exigidas por la norma en los <strong>delitos especiales</strong> (v. gr., la cualidad de servidor público).</li>
+        <li><strong>Calidad de Garante:</strong> La posición jurídica de deber que vincula institucionalmente al sujeto con la protección de un bien jurídico o la contención de una fuente de peligro.</li>
+        <li><strong>Pluralidad Específica:</strong> El concurso necesario de dos o más personas cuando la descripción del tipo penal así lo exige para su integración.</li>
+      </ul>
+
+      <p>Historicamente, la necesidad de deslindar la <strong>autoría</strong> de la <strong>participación</strong> se gestó formalmente en la <strong>Edad Media</strong>. En este período se impuso una distinción objetiva basada en la naturaleza de la aportación: la realización de una acción ejecutiva directa fue identificada como <strong>causa physica</strong>, mientras que la prestación de un apoyo indirecto o moral se categorizó como <strong>causa moralis</strong>. Esta diferenciación primigenia se mantuvo con diversos matices hasta la irrupción de las construcciones doctrinarias de <strong>Böhmers</strong>, asentando las bases para que el <strong>Código Penal francés</strong> (en su célebre <strong>artículo 60</strong>) introdujera la delimitación dogmática moderna entre <strong>autoría, inducción y complicidad</strong>, hito legislativo que transformó la codificación penal occidental.</p>
+
+      <h4>Las Formas de Intervención Delictiva</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Las <strong>formas de intervención delictiva</strong> aluden a los modos de concreción del tipo penal, dividiéndose en <strong>formas principales o de autoría</strong> (autoría directa de propia mano, autoría mediata y coautoría) y <strong>formas accesorias o de participación</strong> (inducción y complicidad). Mientras la autoría presupone la realización o el control del hecho principal, la participación constituye una conducta secundaria y dependiente del hecho del autor (<strong>causa physica</strong> frente a <strong>causa moralis</strong>).</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Concibamos el montaje de una obra teatral: el actor principal (<strong>autor directo</strong>) es quien sale al escenario y pronuncia el papel protagónico; el director de escena (<strong>autor mediato</strong>) mueve los hilos desde bambalinas manipulando al actor; los coestrellas (<strong>coautores</strong>) se dividen las escenas principales de modo coordinado para que la obra funcione; mientras que el suplente o el tramoyista (<strong>cómplices</strong>) prestan la escenografía o ajustan las luces para que el protagónico brille. Si la obra principal no se ejecuta, la labor del tramoyista carece de relevancia típica.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Cuatro personas deciden apoderarse de los bienes de una joyería. El Sujeto A planifica el atraco y fuerza la puerta principal; el Sujeto B entra y sustrae las joyas de los exhibidores; el Sujeto C permanece en la acera vigilando el paso de las patrullas policiales; y el Sujeto D transporta la escalera usada para ingresar por la ventana. La pluralidad exige categorizar a A y B como ejecutores de los elementos del tipo (<strong>coautores</strong>), mientras que C y D aportan auxilio secundario (<strong>cómplices</strong>).</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>La distinción sustancial radica en la naturaleza de la contribución: la acción ejecutiva directa (<strong>causa physica</strong>) realiza los actos constitutivos descritos en el verbo típico o ejerce el dominio del evento, mientras que el mero auxilio (<strong>causa moralis</strong> o apoyo material secundario) favorece la realización del hecho ajeno sin tomar parte en la decisión directiva de la ejecución.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> En la evolución dogmática de la intervención delictiva, ¿en qué radica la diferencia entre <strong>causa physica</strong> y <strong>causa moralis</strong> gestada en la Edad Media y cuál fue el texto normativo que asentó la delimitación moderna entre autoría, inducción y complicidad?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> La <strong>causa physica</strong> alude a la ejecución material o directa del hecho punible, mientras la <strong>causa moralis</strong> se refiere a la prestación de un mero auxilio o incitación psíquica; la delimitación moderna procede del <strong>artículo 60 del Código Penal francés</strong>.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La diferencia medieval separó tajantemente la ejecución corporal del verbo típico (<strong>causa physica</strong>) de los aportes periféricos o morales (<strong>causa moralis</strong>). Esta distinción fue refinada tras la influencia de <strong>Böhmers</strong> y cristalizada normativamente en el <strong>Código Penal francés</strong>, consagrando la autonomía conceptual de la autoría frente a la participación accesoria.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto señala que "la diferencia de las formas de intervención procede de la Edad Media, época en la cual se gestó la distinción objetiva entre autoría y participación con base en el criterio de la realización de una acción ejecutiva (causa physica) o de una acción de mero auxilio (causa moralis)... La delimitación actual entre autoría, inducción y complicidad procede del Código Penal francés (artículo 60)".</li>
+        </ol>
+      </div>
+
+      <h3 id="sub-1-2">1.2 Análisis Crítico de las Concepciones Doctrinarias de la Autoría</h3>
+
+      <p>Las <strong>posturas ontológicas</strong> se centran en la persona que realiza el hecho descrito por el tipo penal, imputándole el suceso como propio. <strong>Hans Welzel</strong> afirmaba que el autor es el "anónimo" abstracto contenido en las descripciones típicas, sosteniendo que los tipos penales son, por definición, <strong>tipos de autoría</strong>. No obstante, la dogmática critica este enfoque ontológico simplista, pues al limitar la autoría únicamente a quien encaja en la redacción literal del verbo típico de propia mano, deja fuera de la condición de autores a los <strong>autores intelectuales</strong>, a los <strong>autores mediatos</strong> y a los <strong>coautores funcionales</strong>, quienes controlan decisivamente la concreción del delito sin ejecutar físicamente la conducta.</p>
+
+      <p>Para solventar estos vacíos, la dogmática penal ha desarrollado cuatro grandes construcciones teóricas:</p>
+
+      <!-- Diagrama Visual: Concepciones Doctrinarias de la Autoría -->
+      <div class="diagram-wrap">
+        <div class="diagram-root">CONCEPCIONES DOCTRINARIAS DE LA AUTORÍA</div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-cols-4">
+          <div class="diagram-node">
+            <span class="diagram-node-title">Concepción Unitaria</span>
+            <ul>
+              <li>Equivalencia de condiciones</li>
+              <li>Impide penas atenuadas</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Concepción Restrictiva</span>
+            <ul>
+              <li>Obj.-Formal (verbo típico)</li>
+              <li>Obj.-Material (causa/cond.)</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Concepción Extensiva</span>
+            <ul>
+              <li>Subjetiva (<strong>animus auctoris</strong> vs <strong>animus socii</strong>)</li>
+              <li>Contradice tipicidad</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Teoría del Dominio del Hecho</span>
+            <ul>
+              <li>Control final y efectivo del tipo</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h4>A. Concepción Unitaria de Autor</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Esta postura niega la posibilidad dogmática de distinguir entre <strong>autoría</strong> y <strong>participación</strong>. Todo sujeto que aporta cualquier condición para la producción del resultado se considera autor del delito. Su fundamento es la <strong>teoría de la equivalencia de condiciones</strong> (<strong>conditio sine qua non</strong>): si toda condición en su configuración concreta es causa del resultado, cualquier interviniente es causa y, por tanto, autor. La gradación de la pena se desplaza a la fase judicial con sujeción única a los fines de la pena y a la personalidad del autor.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Ilustremos esto mediante la analogía del "vaso derramado" o la "bolsa común". Imaginemos diez personas que vierten una gota de agua dentro de un vaso hasta que la última hace que se derrame. Para la concepción unitaria, no importa si un sujeto vertió un recipiente entero y otro solo aportó una gota insignificante: todos son tratados exactamente igual, como autores responsables de haber derramado el vaso completo.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>El Sujeto A presta un vehículo a un conocido sabiendo que podría usarlo en un ilícito; el Sujeto B vigila la acera; y el Sujeto C dispara contra la víctima para sustraerle el dinero. Bajo la concepción unitaria, A, B y C son procesados como autores directos exactamente en el mismo grado penal.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave (Las 5 Objeciones Dogmáticas de la Fuente)</span>
+        <ol>
+          <li><strong>Pérdida del injusto específico:</strong> Se desdibuja el contenido típico de la acción de cada delito al convertir todas las aportaciones en la causación indeterminada de lesiones al bien jurídico.</li>
+          <li><strong>Autores por mera causalidad:</strong> Permite considerar como autores a intervinientes secundarios por el simple nexo causal de su cooperación.</li>
+          <li><strong>Abandono del principio de accesoriedad:</strong> Al suprimir la accesoriedad, se destruye la frontera de la tipicidad.</li>
+          <li><strong>Ampliación indeseable de la punibilidad:</strong> La tentativa de cooperación resultaría punible en todos los casos donde se castigue la tentativa del delito.</li>
+          <li><strong>Imposibilidad de penas atenuadas:</strong> Impide legalmente la aplicación de marcos de penas atenuadas para cómplices e inductores.</li>
+        </ol>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> ¿Por qué la aplicación de la <strong>Concepción Unitaria de autor</strong> altera el régimen de punibilidad de la tentativa en la cooperación secundaria en comparación con un sistema basado en la accesoriedad?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> Porque bajo la concepción unitaria toda cooperación se eleva a autoría, haciendo punible la "tentativa de cooperación" en todos los delitos que admitan tentativa.</li>
+          <li><strong>Fundamentación Dogmática:</strong> Al abolirse la accesoriedad y considerar causa a cualquier contribución, el intento de prestar auxilio se transforma en una tentativa de autoría. En un sistema restrictivo, la participación intentada es impune salvo previsión legal expresa.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> La fuente señala en su cuarta objeción que esta postura "conduce a la ampliación de manera indeseable de la punibilidad", añadiendo que "la tentativa de cooperación resultaría punible en todos aquellos casos en los que el tipo permite la punibilidad de la tentativa, mientras que de lo contrario la tentativa de participación únicamente tiene señalada pena dentro de estrechos límites".</li>
+        </ol>
+      </div>
+
+      <h4>B. Concepción Restrictiva de Autor</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Entiende como autor únicamente a aquel que ejecuta por sí mismo la acción descrita en el tipo penal. Las contribuciones al resultado mediante conductas no típicas no sustentan autoría. Esta concepción se bifurca en dos teorías objetivas:</p>
+        <ul>
+          <li><strong>Teoría Objetivo-Formal:</strong> Autor es solo quien realiza la conducta que entra al círculo estricto de la descripción del verbo típico.</li>
+          <li><strong>Teoría Objetivo-Material:</strong> Supera el texto literal del tipo penal recurriendo a un criterio material que distingue entre causa y condición. Autor es quien aporta la contribución objetiva más importante.</li>
+        </ul>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Apliquemos la analogía del "molde legal". Para la <strong>teoría objetivo-formal</strong>, solo es autor quien encaja su acción física dentro del molde exacto de la palabra empleada por la ley (por ejemplo, "matar" o "sustraer"). Si un sujeto inmoviliza a la víctima pero no efectúa la sustracción material, queda fuera del molde formal. Para la <strong>objetivo-material</strong>, autor es quien colocó la contribución de mayor peso causal.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>En un asalto, el Sujeto A inmoviliza con fuerza física a la víctima sujetándola por los brazos, mientras el Sujeto B introduce las manos en los bolsillos y le retira la billetera.</p>
+        <ul>
+          <li><strong>Variante Objetivo-Formal:</strong> Solo B es autor (realiza la acción típica literal de apoderamiento); A es mero partícipe.</li>
+          <li><strong>Variante Objetivo-Material:</strong> A puede ser considerado autor si el juzgador valora que inmovilizar a la víctima fue la contribución objetiva más importante para el resultado.</li>
+        </ul>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>La <strong>Teoría Objetivo-Formal</strong> exige la realización directa del verbo delimitado por la descripción típica (círculo del tipo), mientras que la <strong>Teoría Objetivo-Material</strong> abandona la literalidad formal y acude al peso causal del aporte objetivo (distinguiendo la causa de la mera condición).</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> En un caso donde el Sujeto A proporciona el veneno letal que destruirá a la víctima, pero la sustancia es servida en la copa por el Sujeto B (quien cree que es un endulzante), ¿cómo se califica la conducta de A bajo la <strong>Teoría Objetivo-Formal</strong> frente a la <strong>Objetivo-Material</strong>?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> Bajo la Objetivo-Formal, A es un mero partícipe por no ejecutar el verbo típico literal de verter o administrar el veneno; bajo la Objetivo-Material, A es autor al aportar la contribución objetiva más importante (causa principal).</li>
+          <li><strong>Fundamentación Dogmática:</strong> La teoría objetivo-formal restringe la autoría al sujeto que entra corporalmente en el círculo de la descripción típica. Al no administrar A la sustancia, su conducta queda fuera de la literalidad. Por el contrario, la teoría objetivo-material evalúa la eficacia causal del insumo, considerando que suministrar la sustancia letal constituye la causa decisiva frente a la condición secundaria de servir la copa.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> La fuente sostiene que "la teoría objetivo formal considera como autor a toda persona cuyo comportamiento entra al círculo que comprende el tipo penal", en tanto que la objetivo material acude "a un criterio material que supera la mera descripción típica... considerando como causa a ciertas condiciones especialmente importantes".</li>
+        </ol>
+      </div>
+
+      <h4>C. Concepción Extensiva de Autor</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Parte de la premisa causalista de que todas las condiciones son equivalentes (coincidiendo objetivamente con la teoría de la condición), por lo que formalmente todo causante sería autor. Sin embargo, para evitar los estragos de la concepción unitaria, traslada la delimitación al terreno subjetivo, vinculándose con la <strong>teoría subjetiva de la participación</strong>. Es autor quien aporta una condición al hecho actuando con ánimo de autor (<strong>animus auctoris</strong>: querer el hecho como propio), mientras que es partícipe quien actúa con ánimo de socio (<strong>animus socii</strong>: querer el hecho como ajeno).</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Usemos la analogía de la "intención del corazón". No importa la acción física desplegada en el mundo real (disparar, vigilar o comprar un plano); lo determinante es el sentimiento psicológico: si en su mente el sujeto considera que el delito "es su propio negocio" (<strong>animus auctoris</strong>), se califica como autor; si siente que "está favoreciendo un negocio ajeno" (<strong>animus socii</strong>), se califica como cómplice.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>El Sujeto A dispara contra una persona para ejecutar la venganza de su amigo (Sujeto B). Si el Sujeto A demuestra que disparó únicamente para complacer a B, actuando por cuenta de aquel y sintiendo el hecho como ajeno, actuaría con <strong>animus socii</strong> (cómplice). Si el Sujeto B no estuvo en el lugar pero deseaba la muerte con pasión y consideraba el plan como propio, tendría <strong>animus auctoris</strong> (autor).</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>La doctrina ataca a la <strong>Concepción Extensiva</strong> porque rompe la estructura del derecho penal garantista. Subordina la contribución objetiva a la disposición anímica interna del sujeto, lo cual contradice un sistema basado en tipos penales delimitados objetivamente.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> ¿Cuál es la objeción dogmática principal formulada por <strong>Hans-Heinrich Jescheck</strong> a la concepción extensiva y su teoría subjetiva de la participación?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> Jescheck sostiene que la concepción extensiva es rechazable porque contradice la estructura básica del derecho penal vigente, fundamentada en tipos descritos objetivamente.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La teoría subjetiva pretende resolver la autoría atendiendo únicamente al <strong>animus</strong> del sujeto, lo que permite considerar como mero cómplice a quien ejecuta materialmente el tipo si actuó con <strong>animus socii</strong>, o como autor a quien no ejecutó acción típica alguna. Esto destruye la función garantista del tipo penal objetivo.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto señala en la nota 389 que "esta postura es altamente criticable en virtud de que contradice la estructura básica del derecho penal vigente, la cual se basa en tipicidades descritas y delimitadas en forma predominantemente objetiva, Jescheck, Hans Heinrich...".</li>
+        </ol>
+      </div>
+
+      <h4>D. Teoría del Dominio del Hecho</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Sintetiza y supera las deficiencias de las teorías unitarias, restrictivas y extensivas. Sostiene que es autor aquel sujeto que retiene el <strong>control final, efectivo y decisivo</strong> sobre la realización del tipo penal (el <strong>"dominio del hecho"</strong>). La autoría exige evaluar de forma diferenciada los <strong>tipos dolosos</strong> y los <strong>culposos</strong>: el dominio del hecho pertenece a la estructura del delito doloso. En consecuencia, la participación es jurídicamente imposible en los <strong>delitos culposos</strong>.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Consideremos la analogía del "interruptor principal". El autor es quien sostiene la mano sobre la palanca de control de la acción criminal: tiene la potestad de decidir en cualquier momento si la bomba se activa o se apaga, si el delito continúa o se detiene. Si el sujeto carece de esa capacidad de decisión final sobre la consumación del evento típico, no es autor.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Compare dos situaciones:</p>
+        <ul>
+          <li><strong>Caso 1:</strong> El líder de una banda diseña un atraco bancario, asigna funciones, distribuye armas y supervisa la operación por radio en tiempo real desde un auto cercano. Aunque jamás ingresó a la bóveda, ostenta el <strong>dominio funcional del hecho</strong>; si da la orden de abortar, el delito se detiene. Es coautor.</li>
+          <li><strong>Caso 2:</strong> Un individuo es invitado a subir a un vehículo sin conocer el objetivo criminal del grupo; los ocupantes se detienen e ingresan a asaltar un banco. Quien desconocía el plan y solo acompañó al grupo sin control sobre el hecho es un cómplice (o queda exento por falta de dolo), pero no autor.</li>
+        </ul>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>La <strong>Teoría del Dominio del Hecho</strong> supera a la formal-objetiva al integrar la <strong>autoría mediata</strong> y la <strong>coautoría funcional</strong> dentro del concepto de autor. Asimismo, siguiendo la dogmática de <strong>Maurach</strong>, remarca la imposibilidad absoluta de la participación en delitos imprudentes/culposos, donde no existe un dominio final del suceso.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Un sujeto induce imprudentemente a un conductor a marchar a exceso de velocidad, resultando en un atropellamiento mortal. El fiscal acusa al instigador como "partícipe inductor de homicidio culposo". Con base en la dogmática de <strong>Reinhart Maurach</strong>, ¿es correcta la imputación?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No, la imputación es dogmáticamente incorrecta; la participación es imposible en los delitos culposos.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La autoría en los delitos dolosos se fundamenta en el dominio del hecho, mientras que en los culposos se rige por la infracción al deber de cuidado. Al carecer los delitos culposos de una dirección finalista del suceso, la dogmática de Maurach rechaza la existencia de tipos accesorios de participación en hechos imprudentes.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> La fuente cita a Maurach señalando que "el contenido de la autoría debe ser enjuiciado de modo distinto en los hechos punibles dolosos y culposos... siendo por completo distintas las consecuencias... la participación únicamente es posible en los hechos dolosos, siendo imposible su presencia para los culposos".</li>
+        </ol>
+      </div>
+
+      <p>La consolidación de la <strong>Teoría del Dominio del Hecho</strong> como el modelo dogmático de mayor rigor permitió resolver la punibilidad de aquellos sujetos que, sin intervenir materialmente en la ejecución del verbo típico, detentan el control normativo del suceso, abriendo paso al estudio sistemático de la <strong>Autoría Mediata</strong>.</p>
+    </section>
+
+    <!-- MÓDULO 2 -->
+    <section id="mod-2">
+      <h2>§ 2. La Autoría Mediata y el Dominio del Hecho mediante Instrumento</h2>
+
+      <p>La <strong>autoría mediata</strong> constituye un mecanismo dogmático indispensable para impedir lagunas de impunidad en aquellos supuestos donde la ejecución material de la conducta típica es desplegada por un individuo que actúa como un <strong>instrumento subordinado o no responsable</strong>. En esta figura, el <strong>"hombre de atrás" (Hintermann)</strong> no ejecuta por sí mismo el verbo comisivo de propia mano, pero mantiene el <strong>dominio objetivo del hecho</strong>, instrumentalizando la conducta de otra persona mediante el engaño, la violencia o el aprovechamiento de su falta de cualificación o dolo. Así, la norma atribuye la responsabilidad a título de autor al sujeto instrumentalizador, garantizando la legalidad sin desvirtuar la realidad del control sobre el suceso.</p>
+
+      <h3 id="sub-2-1">2.1 Origen, Estructura y Límites de la Autoría Mediata</h3>
+
+      <p>El concepto dogmático de la <strong>autoría mediata</strong> emergió en la dogmática penal a través de la obra de <strong>Stübel</strong> en el año <strong>1828</strong>. Su desarrollo obedeció a la necesidad de colmar las lagunas de punibilidad existentes entre la <strong>autoría directa</strong> (ejecución manual) y la <strong>inducción</strong> (instigación a un sujeto plenamente responsable).</p>
+
+      <!-- Diagrama Visual: Autoría Mediata -->
+      <div class="diagram-wrap">
+        <div class="diagram-root">
+          AUTORÍA MEDIATA
+          <span class="diagram-subroot">Origen: Stübel, 1828 · Colma lagunas de impunidad</span>
+        </div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-cols-2">
+          <div class="diagram-node">
+            <span class="diagram-node-title">Hombre de Atrás (Hintermann)</span>
+            <ul>
+              <li>Ejerce <strong>Dominio Objetivo del Hecho</strong> mediante dolo y control del acto.</li>
+              <li><strong>Responsable como AUTOR</strong> del tipo penal.</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Instrumento Subordinado</span>
+            <ul>
+              <li>Actúa <strong>sin voluntad / sin dolo / bajo error</strong>.</li>
+              <li>Actúa <strong>sin antijuridicidad o sin cualificación</strong> exigida por el tipo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h4>La Autoría Mediata</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Es <strong>autor mediato</strong> quien realiza el tipo penal sirviéndose dolosamente de otra persona como instrumento material o ejecutor no responsable para la realización de la acción típica (<strong>Jescheck, Maurach, Rodríguez Devesa</strong>). El autor mediato no coopera en un hecho ajeno, sino que realiza su propio hecho utilizando a un intermediario.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es la metáfora del "títere y el titiritero". El titiritero (el <strong>hombre de atrás</strong>) permanece oculto tras el telón sosteniendo los hilos de control; el títere (el <strong>instrumento</strong>) es el cuerpo físico que sale a escena y ejecuta el movimiento. El títere carece de comprensión o control real sobre la obra; quien planea, decide y ejecuta la agresión a través del muñeco es el titiritero.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Un médico sustituye con intenciones homicidas un medicamento por una dosis mortal de veneno. Posteriormente, le entrega la jeringa a la enfermera del hospital, quien, ignorante por completo de la alteración de la sustancia, procede a inyectar al paciente provocándole la muerte. La enfermera es la autora inmediata de la acción material de inyectar, pero carece de dolo (no sabe que mata). Quien mató con dominio del hecho es el médico a título de <strong>autor mediato</strong>.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave (Límites Taxativos)</span>
+        <p>La autoría mediata <strong>NO</strong> es dogmáticamente admisible en los siguientes supuestos:</p>
+        <ul>
+          <li><strong>Autor inmediato plenamente responsable:</strong> Cuando el intermediario actúa con pleno dominio del hecho y responsabilidad penal.</li>
+          <li><strong>Delitos de propia mano:</strong> Tipos penales que exigen imperativamente la realización corporal o personalísima del sujeto activo.</li>
+          <li><strong>Delitos especiales propios:</strong> Cuando el hombre de atrás carece de la cualificación personal exigida por el tipo legal.</li>
+          <li><strong>Delitos culposos:</strong> Puesto que la autoría mediata exige el dominio doloso del hecho.</li>
+        </ul>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Un particular (hombre de atrás) engaña a un funcionario para que este, en el ejercicio de sus funciones, firme la liberación ilícita de bienes embargados. Sabiendo que el delito de "Prevaricato" es un <strong>delito especial propio</strong> reservado a servidores públicos, ¿puede procesarse al particular como autor mediato del delito especial?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No. En los delitos especiales propios, la autoría mediata se encuentra excluida si el "hombre de atrás" no posee la cualificación exigida por el tipo.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La autoría en los delitos especiales propios no depende únicamente del dominio del hecho, sino de la titularidad del deber especial normativo. Si el sujeto instrumentalizador carece de la cualificación exigida por la ley (en este caso, la calidad de servidor público), no puede ser autor mediato de dicho ilícito.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> Hans-Heinrich Jescheck establece que la autoría mediata no cabe "cuando el otro sujeto carece de la especial cualificación (delitos especiales propios) que requiere el tipo de la correspondiente especie de delito".</li>
+        </ol>
+      </div>
+
+      <h3 id="sub-2-2">2.2 Supuestos Dogmáticos de Instrumentación</h3>
+
+      <p>La subordinación del instrumento respecto del hombre de atrás procede de diversas causas: <strong>coacción, error, incapacidad de culpabilidad, o la falta de cualificación o intención requeridas</strong>.</p>
+
+      <p>Dogmáticamente, el instrumento puede actuar:</p>
+
+      <ul>
+        <li><strong>Sin acción:</strong> El instrumento es utilizado como una fuerza física irrestricta.</li>
+        <li><strong>Sin dolo o sin la parte subjetiva del tipo:</strong> El instrumento desconoce la ilicitud objetiva de lo que hace.</li>
+        <li><strong>Amparado por una causa de justificación.</strong></li>
+        <li><strong>Sin antijuridicidad:</strong> El acto realizado por el instrumento resulta atípico en su propia persona.</li>
+      </ul>
+
+      <p>Analicemos minuciosamente los tres casos citados por <strong>Mir Puig</strong> en donde el instrumento actúa <strong>sin antijuridicidad</strong>:</p>
+
+      <h4>Caso A: Engaño (La víctima como instrumento de su propia muerte)</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Ocurre cuando el autor mediato manipula a la propia víctima mediante engaño para que esta realice una conducta que destruye sus propios bienes jurídicos o su vida. Puesto que la <strong>autolesión o el suicidio son penalmente atípicos</strong> para quien los sufre, el instrumento actúa sin antijuridicidad y el hombre de atrás responde como <strong>autor mediato</strong>.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es lograr que la víctima presione el detonador de su propia trampa. El autor de atrás no empuja físicamente a la víctima al precipicio; le oculta que el suelo debajo de sus pies es falso para que ella misma dé el paso al vacío.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>El Sujeto A insta al Sujeto B a tocar un cable de alta tensión asegurándole falsamente que la corriente eléctrica se encuentra cortada. B confía, toca el cable y muere electrocutado al instante.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>La distinción radica en la <strong>atipicidad del acto del instrumento</strong> (autolesionarse es atípico para quien lo sufre), lo que traslada de forma íntegra el dominio del hecho al sujeto instrumentalizador (A), quien comete homicidio a título de autor mediato.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Si la víctima toca el cable conociendo el riesgo pero impulsada por bromas de A, ¿responde A como autor mediato de homicidio?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No. Si la víctima actúa con pleno conocimiento de la situación de riesgo, se rompe la relación de subordinación instrumental.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La autoría mediata por engaño requiere la manipulación del error sobre la situación de peligro. Si el sujeto que sufre el daño actúa voluntaria y conscientemente, la autolesión es atípica y la conducta de A no constituye autoría mediata al no haber instrumentalización.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> Mir Puig especifica en su análisis de engaño que el autor mediato actúa "ocultándole tal circunstancia" de peligro a la persona utilizada como instrumento.</li>
+        </ol>
+      </div>
+
+      <h4>Caso B: Violencia (Coacción física o moral extrema)</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Supuesto en el que se anula la libertad de determinación del instrumento mediante <strong>violencia o coacción moral insuperable</strong>, doblegando su voluntad para que dañe sus propios bienes o los de terceros. La <strong>autolesión forzada es atípica</strong> para quien la sufre.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es el empleo del cuerpo ajeno como un instrumento forzado contra su propia voluntad. Quien sufre la coerción insuperable actúa como una extensión física del agresor.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>En los campos de concentración nazis, los guardias obligaban bajo amenaza de muerte inmediata a los propios presos a permanecer sumergidos en agua helada durante horas, lo que les producía lesiones graves y amputaciones.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>Se diferencia de la complicidad por cuanto el preso que sufre la coacción extrema no decide el hecho ni actúa como un cooperador doloso ajeno; su conducta se atipifica como una <strong>autolesión forzada</strong> provocada por el dominio del hecho del sujeto violento.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> En el caso de los presos obligados a sufrir lesiones en agua helada, ¿por qué no se procesa a los presos como coautores de sus lesiones y al guardia como inductor?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> Porque la autolesión es atípica; no existiendo un hecho principal antijurídico del preso, el guardia no puede ser inductor, sino autor mediato.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La inducción presupone un hecho antijurídico del ejecutor. Al ser la autolesión forzada una conducta atípica para el preso que la padece, el guardia ostenta el dominio del hecho mediante violencia y responde directamente como autor mediato de lesiones.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> Mir Puig remarca que "el autolesionarse también es atípico", ubicando la coerción a los presos en campos de concentración como un supuesto de autoría mediata por violencia.</li>
+        </ol>
+      </div>
+
+      <h4>Caso C: Falta de Idoneidad o Cualificación del Instrumento</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Sucede en los <strong>delitos especiales</strong> donde la ley exige una calidad específica del sujeto activo. El hombre de atrás posee la cualificación especial exigida por el tipo penal pero se vale de un <strong>instrumento no cualificado</strong> (un particular) que carece de esa calidad para ejecutar la conducta objetiva.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Pensemos en un servidor público custodio de bienes que le pide a un visitante ajeno a la administración que triture una serie de expedientes oficiales. El visitante no comete el delito especial porque carece del deber formal de custodia; sin embargo, el servidor público lo utiliza como una herramienta humana para cometer su propio delito.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Un particular acude a una oficina pública. El servidor público, que tiene bajo su estricta custodia legal una serie de documentos oficiales, le pide al visitante que introduzca esos papeles en la trituradora, acto que el particular efectúa inmediatamente.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>El particular que destruye los papeles no comete el delito especial de infracción de custodia (reservado al servidor público). El servidor público es <strong>autor mediato</strong>, pues detenta la cualificación legal y ejerció el dominio del hecho mediante el instrumento no cualificado.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> En el caso del visitante que destruye documentos públicos por orden del servidor público custodio, ¿puede el visitante ser castigado como cómplice del delito especial de infracción de custodia?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No. El visitante es un instrumento inidóneo que actúa en subordinación, recayendo la autoría mediata de forma exclusiva en el servidor público.</li>
+          <li><strong>Fundamentación Dogmática:</strong> Los delitos especiales propios exigen la vulneración de un deber especial del cual el particular carece. Al actuar como mero ejecutor sin cualificación bajo la dirección del custodio, la conducta se atribuye de forma íntegra al servidor como autor mediato.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> Mir Puig puntualiza que "según el Código Penal sólo comete delito el servidor que realiza la mencionada conducta, y el visitante no posee el carácter de servidor público".</li>
+        </ol>
+      </div>
+
+      <p>Mientras que en la <strong>Autoría Mediata</strong> el dominio del hecho se ejerce en una relación vertical de subordinación sobre un instrumento, en la <strong>Coautoría</strong> esa misma intensidad de control se distribuye en un plano horizontal mediante la división del trabajo.</p>
+    </section>
+
+    <!-- MÓDULO 3 -->
+    <section id="mod-3">
+      <h2>§ 3. La Coautoría y la Ejecución Conjunta del Delito</h2>
+
+      <p>La <strong>coautoría</strong> constituye la manifestación colectiva del <strong>dominio del hecho</strong>, en la cual una pluralidad de personas concurre en la realización de un hecho punible único sustentado en un <strong>plan común</strong>. A diferencia de la participación, donde rige el <strong>principio de accesoriedad</strong>, la coautoría se rige por el <strong>principio de la imputación recíproca</strong>. Mediante este mecanismo, el aporte de cada coautor en la fase ejecutiva se comunica a los demás intervinientes, haciendo que todos respondan como autores del hecho global cometido, siempre que la contribución se mantenga dentro de los márgenes previstos en el acuerdo de voluntades.</p>
+
+      <h3 id="sub-3-1">3.1 Elementos Constitutivos y Dominio Funcional</h3>
+
+      <!-- Diagrama Visual: Coautoría -->
+      <div class="diagram-wrap">
+        <div class="diagram-root">COAUTORÍA</div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-cols-2">
+          <div class="diagram-node">
+            <span class="diagram-node-title">Elemento Subjetivo</span>
+            <ul>
+              <li>Acuerdo Común / Pacto</li>
+              <li>Cooperación consciente y querida (<strong>Jescheck</strong>)</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Elemento Objetivo</span>
+            <ul>
+              <li><strong>Dominio Funcional</strong></li>
+              <li>Aporte ejecutivo clave en el tipo penal</li>
+            </ul>
+          </div>
+        </div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-merge">
+          PRINCIPIO DE IMPUTACIÓN RECÍPROCA
+          <span class="diagram-subroot" style="color: #1E40AF;">Lo hecho por uno se imputa a todos</span>
+        </div>
+      </div>
+
+      <h4>La Coautoría</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Es <strong>coautoría</strong> la realización conjunta y de mutuo acuerdo de un delito por varios sujetos que se distribuyen la ejecución del tipo penal sobre la base del <strong>dominio funcional del hecho</strong>. No rige la accesoriedad de la participación, sino la <strong>imputación recíproca</strong> de las distintas contribuciones: la acción de cada coautor se imputa recíprocamente a los demás como si todos la hubieran ejecutado.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Utilicemos la analogía de la "orquesta sinfónica". Si un músico toca el violín, otro el piano y otro la flauta, ninguno interpreta por sí solo la sinfonía completa. Pero como existe una partitura aceptada previamente y todos ejecutan su parte de forma coordinada, la interpretación es obra recíproca e indivisible de todos. Si el pianista omite su intervención en el momento clave, la obra se desmorona.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Tres individuos planifican el asalto a una joyería. El Sujeto A quiebra los cristales con una marra (fractura de accesos); el Sujeto B encañona con un arma de fuego a los guardias (violencia/coacción); y el Sujeto C vacía las vitrinas e introduce las joyas en una bolsa (sustracción). Ninguno realizó la totalidad del tipo por sí solo, pero todos son <strong>coautores</strong> por imputación recíproca del dominio funcional.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <ul>
+          <li><strong>Coautoría vs. Participación:</strong> En la coautoría no hay accesoriedad; la contribución se imputa de forma recíproca y directa.</li>
+          <li><strong>Inadmisibilidad en Culposos:</strong> La coautoría es dogmáticamente imposible en delitos culposos, pues requiere el componente subjetivo del mutuo acuerdo (cooperación consciente y querida de <strong>Jescheck</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Durante la ejecución de un robo en coautoría donde se acordó únicamente sustraer bienes vacíos, el Coautor A saca de forma imprevista una navaja y asesina a un inquilino. ¿Se le imputa recíprocamente el homicidio doloso al Coautor B? Por otra parte, si el Coautor B presenta una causa personal de atipicidad o justificación, ¿beneficia esta al Coautor A?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> El homicidio por exceso del Coautor A no se imputa al Coautor B; asimismo, la causa de justificación o atipicidad personal de B no beneficia a A.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La imputación recíproca opera estrictamente dentro de los límites del común acuerdo. Los excesos que salgan del plan pactado se atribuyen exclusivamente a quien los comete. Respecto a las causas de justificación o atipicidad personales, la punibilidad se evalúa individualmente para cada coautor.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto establece que "la justificación o atipicidad que pese sobre alguno de los coautores no vale para los restantes", y que la coautoría descansa en la realización conjunta "de mutuo acuerdo".</li>
+        </ol>
+      </div>
+
+      <h3 id="sub-3-2">3.2 Modalidades y Variantes Dogmáticas de la Coautoría</h3>
+
+      <p>El componente subjetivo de la coautoría requiere, a decir de <strong>Jescheck</strong>, algo más que una simple concurrencia formal de voluntades: exige una <strong>cooperación consciente y querida</strong> de lo que se realiza o se va a realizar.</p>
+
+      <p>Dogmáticamente, la doctrina clasifica la coautoría en tres variantes principales:</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-title">A. Conspiración</span>
+          <p>Coautoría preparatoria mediante acuerdo firme previo antes de iniciar actos ejecutivos.</p>
+        </div>
+        <div class="card">
+          <span class="card-title">B. Coautoría Sucesiva</span>
+          <p>Adhesión al acuerdo y ejecución de un delito ya iniciado antes de su consumación.</p>
+        </div>
+        <div class="card">
+          <span class="card-title">C. Coautoría Accesoria</span>
+          <p>Coincidencia en el resultado típico sin acuerdo previo ni imputación recíproca.</p>
+        </div>
+      </div>
+
+      <h4>A. Conspiración</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Constituye una forma de <strong>coautoría preparatoria</strong>. Se define como el acuerdo firme entre dos o más personas para la comisión de un delito determinado, perfeccionándose en la fase deliberativa previa antes de dar inicio a los actos de ejecución material del verbo típico.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es la mesa de diseño criminal. Representa la reunión a puerta cerrada donde los coautores debaten el plan, asignan los roles tácticos y asumen el compromiso de actuar, consolidando el diseño del delito antes de realizar el primer acto de ejecución en el mundo exterior.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Tres sujetos se reúnen durante semanas para trazar planos y acordar expresamente la toma armada de un camión blindado. Son detenidos por la policía en la bodega donde coordinaban el plan, momentos antes de salir a ejecutar la operación.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>La <strong>conspiración</strong> es un pacto punible de coautoría en etapa preparatoria, mientras que la <strong>coautoría ejecutiva</strong> exige que se hayan iniciado los actos de ejecución de la conducta típica.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> ¿Cuál es la diferencia entre la mera <strong>ideación impune</strong> y la <strong>conspiración punible</strong>?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> La ideación es un proceso individual interno impune; la conspiración exige la concurrencia plural de dos o más personas que alcanzan un acuerdo firme y resuelto para delinquir.</li>
+          <li><strong>Fundamentación Dogmática:</strong> El principio <strong>cogitationis poenam nemo patitur</strong> impide castigar los pensamientos individuales. La conspiración supera la esfera individual al existir un acuerdo de voluntades orientado a la comisión de un delito, al cual la ley otorga punibilidad como acto preparatorio calificado.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto define la conspiración como el momento en que "las personas que intervienen en la comisión del delito logran un acuerdo para realizarlo", distinguiéndola de la ejecución material.</li>
+        </ol>
+      </div>
+
+      <h4>B. Coautoría Sucesiva</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Se produce cuando un sujeto se incorpora a la ejecución de un delito que ya ha sido iniciado por otro, adiriéndose al acuerdo de voluntades antes de que el hecho punible haya alcanzado su consumación.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Equivale a subirse a un tren en movimiento. El delito ya comenzó su recorrido ejecutativo impulsado por el autor originario; el coautor sucesivo advierte la marcha del evento, salta voluntariamente al vagón en ejecución, asume el control conjunto y colabora decisivamente para alcanzar la consumación.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>El Sujeto A se encuentra forcejeando de noche para abrir la cerradura de una caja fuerte comercial. En ese instante pasa el Sujeto B (un conocido), quien al percatarse de la situación, decide sumarse inmediatamente al plan, abalanzándose sobre el vigilante del local para sujetarlo e inmovilizarlo, permitiendo que A liquide la sustracción.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>Se diferencia del <strong>encubrimiento</strong> y de la <strong>complicidad posterior</strong> en que la adhesión de voluntades del coautor sucesivo ocurre durante la fase ejecutiva (antes de la consumación), asumiendo el dominio funcional del hecho, mientras que en el encubrimiento la ayuda es posterior a la consumación y sin acuerdo previo.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> En la <strong>coautoría sucesiva</strong>, ¿responde el coautor que se adhiere a mitad del hecho por las lesiones producidas por el autor originario antes de su llegada?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No. El coautor sucesivo únicamente responde por el hecho global a partir del momento de su adhesión con dominio funcional.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La imputación recíproca en la coautoría exige que el sujeto tenga dominio funcional sobre los actos asumidos en el acuerdo. Los resultados consumados con anterioridad e independientemente por el primer autor no pueden atribuirse a quien no participaba ni controlaba la ejecución en dicho tramo temporal.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> La fuente exige que para la punibilidad de la coautoría deba demostrarse que los coautores intervinieron mediante un común acuerdo y "dominio funcional" del hecho.</li>
+        </ol>
+      </div>
+
+      <h4>C. Coautoría Accesoria</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Ocurre cuando dos o más personas coinciden en la producción del mismo resultado típico sin que medie entre ellas un acuerdo previo o expreso, o bien mediante el aprovechamiento concomitante de comportamientos imprudentes.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es la coincidencia fatal. Dos personas impulsadas por el mismo objetivo criminal atacan a la misma víctima de forma simultánea, pero no se conocen entre sí, no han entablado comunicación ni comparten un plan coordinado para la realización del suceso.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Dos enemigos personales de la Víctima V, sin saber el uno del otro ni estar puestos de acuerdo, se apuestan por casualidad a la misma hora en techos opuestos de la acera. Al ver pasar a V, ambos le disparan simultáneamente, impactando dos proyectiles mortales en el cuerpo de la víctima.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>A diferencia de la coautoría ordinaria, en la <strong>coautoría accesoria</strong> falta el acuerdo previo de voluntades, de modo que no opera el <strong>principio de imputación recíproca</strong>. Cada sujeto responde de forma aislada por su propia contribución causal y su dolo individual.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Si en una <strong>coautoría accesoria</strong> no se puede determinar cuál de los dos disparos independientes causó la muerte de la víctima, ¿se imputa el resultado consumado a ambos como coautores por imputación recíproca?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No. Al faltar el acuerdo de voluntades, no rige la imputación recíproca; ante la duda causal sobre el resultado consumado, ambos responden por tentativa de homicidio.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La coautoría y la imputación recíproca se sostienen en el plano subjetivo del mutuo acuerdo. En su ausencia, cada intervención se juzga de forma autónoma. Si no es factible probar qué acción causó el resultado letal, el principio <strong>in dubio pro reo</strong> impide atribuir la consumación a cualquiera de ellos, subsistiendo la punibilidad del intento.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> Jescheck (citado en la fuente) exige para la coautoría el "mutuo acuerdo" y la "cooperación consciente y querida", elementos ausentes en la coautoría accesoria.</li>
+        </ol>
+      </div>
+
+      <p>Una vez deslindadas las figuras de la autoría en sus vertientes directa, mediata y coautórica —donde reside el dominio principal del hecho—, corresponde ingresar a la <strong>Teoría General de la Participación</strong> para estudiar aquellas conductas de auxilio o incitación que carecen de tal dominio.</p>
+    </section>
+
+    <!-- MÓDULO 4 -->
+    <section id="mod-4">
+      <h2>§ 4. La Teoría General de la Participación Delictiva</h2>
+
+      <p>La <strong>teoría de la participación</strong> dogmatiza la punibilidad de aquellos comportamientos que se sitúan en una posición de subordinación respecto del autor principal. El <strong>partícipe</strong> no ejecuta la acción típica descrita en el catálogo de delitos ni ejerce el control del proceso; su conducta configura un <strong>tipo dependiente</strong> cuya relevancia penal deriva de la facilitación, instigación o auxilio prestado al hecho antijurídico del autor. Por ende, la dogmática de la participación se erige sobre el <strong>principio de la accesoriedad</strong>, lo que exige fijar presupuestos claros para evitar la punición de actos irrelevantes.</p>
+
+      <h3 id="sub-4-1">4.1 Presupuestos y Teorías Explicativas de la Participación</h3>
+
+      <p>El análisis dogmático de la participación exige dos presupuestos:</p>
+
+      <ol>
+        <li>Que la estructura de la figura penal consienta ser realizada por dos o más personas.</li>
+        <li>La existencia de un <strong>hecho principal antijurídico</strong> cometido por el autor, que es la norma que confiere vida y cifra a la conducta del participante.</li>
+      </ol>
+
+      <p>Para explicar la naturaleza de la participación, la doctrina penal se divide en dos grandes bloques teóricos:</p>
+
+      <!-- Diagrama Visual: Teorías sobre la Participación -->
+      <div class="diagram-wrap">
+        <div class="diagram-root">TEORÍAS SOBRE LA PARTICIPACIÓN</div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-cols-2">
+          <div class="diagram-node">
+            <span class="diagram-node-title">Teorías Monistas</span>
+            <ul>
+              <li><strong>Causalidad (Von Buri):</strong> Toda causa me junta en un hecho único.</li>
+              <li><strong>Accesoriedad:</strong> Conducta dependiente. Sigue la suerte del hecho principal.</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Teoría Pluralista</span>
+            <ul>
+              <li><strong>Autonomía:</strong> Cada sujeto realiza un delito autónomo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>Teorías Monistas o Unitarias:</strong> Consideran que el delito cometido por varios sujetos es único e indivisible (unidad de delito y pluralidad de agentes). Se subdividen en:
+          <ul>
+            <li><strong>Teoría de la Causalidad (Von Buri):</strong> Considera codelincuentes a quienes contribuyen a producir el delito. La liga de unión es su concurrencia causal para la producción del hecho penalmente tipificado.</li>
+            <li><strong>Teoría de la Accesoriedad:</strong> Identifica como autor solo a quien realiza los actos descritos en el tipo penal. La responsabilidad de los partícipes depende de los auxilios prestados al autor principal; las conductas dependientes siguen la suerte de la principal.</li>
+          </ul>
+        </li>
+        <li><strong>Teoría Pluralista (Teoría de la Autonomía):</strong> Defendida por autores como <strong>Castellanos Tena</strong>, rompe la unidad del delito. Afirma que al intervenir varios individuos, el suceso pierde su unidad y se fracciona en comportamientos autónomos que dan lugar a distintos delitos independientes. Bajo este enfoque, no hay accesoriedad: a la actuación de uno no se le comunican las circunstancias de los demás, siendo admisibles únicamente de forma individual las causas excluyentes de responsabilidad o modificativas.</li>
+      </ul>
+
+      <h4>La Participación Accesoria</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Apoyo, auxilio o colaboración accesoria prestada en el hecho principal realizado por otro (el autor). La <strong>accesoriedad</strong> pertenece a su esencia fundamental (<strong>Mezger</strong>); la conducta del participante no tiene autonomía propia y solo se imputa condicionalmente en función de la existencia de un <strong>hecho antijurídico doloso</strong> del autor.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Visualicemos la analogía de la "sombra". La participación carece de cuerpo propio; es una sombra. Si un hombre se pone de pie ante la luz (el autor ejecutando el hecho principal), la sombra se proyecta sobre el suelo. Si el hombre se retira de la escena (atipicidad del hecho del autor), la sombra desaparece instantáneamente de la realidad.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Cuatro individuos participan en el robo a una casa habitación. El Autor Material penetra a la casa, rompe las cerraduras y se apodera de los objetos de valor. Simultáneamente, el Cómplice A vigila en la acera de la calle, y el Auxiliador B sostiene una escalera colocada en la ventana para facilitar el ingreso. La acción de vigilar o sostener la escalera es accesoria y dependiente de la ejecución del apoderamiento realizado por el autor principal. (Nota dogmática: como advierte <strong>Juan del Rosal</strong> en el texto base, aunque la titulación práctica del sujeto que sostiene la escalera sea discutible en la dogmática aplicada, encuadra en la categoría de auxiliador secundario).</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p>Para las <strong>teorías Monistas (Accesoriedad)</strong>, el delito es único y los partícipes se subordinan al hecho del autor principal. Para la <strong>teoría Pluralista de la Autonomía</strong>, la accesoriedad desaparece por completo y cada interviniente realiza su propio delito autónomo.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Si el autor material de un robo actúa bajo una causa de atipicidad (v. gr., un error invencible de tipo sobre la ajenidad de la cosa), ¿cuál es la suerte del auxiliador que le prestó la escalera, conforme a la <strong>teoría de la accesoriedad</strong>?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> El auxiliador no puede ser sancionado como partícipe; su conducta resulta impune por falta de un hecho principal antijurídico.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La participación es una conducta accesoria que depende condicionalmente de la existencia de un hecho principal típicamente antijurídico realizado por el autor. Al ser atípica la conducta del autor material, la participación queda privada de su presupuesto indispensable, tornando impune la ayuda prestada.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto resalta que la accesoriedad implica que "las conductas dependientes siguen la suerte de la principal" y que la participación es un "apoyo en el hecho principal realizado por otro".</li>
+        </ol>
+      </div>
+
+      <h3 id="sub-4-2">4.2 Criterios Tipológicos de Clasificación</h3>
+
+      <p>Con arreglo a la doctrina clásica de <strong>Maggiore</strong>, retomada en México por <strong>Castellanos Tena</strong>, la participación se clasifica en la siguiente matriz dogmática:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio de Clasificación</th>
+              <th>Tipo / Categoría</th>
+              <th>Descripción Dogmática según la Fuente</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td rowspan="2"><strong>Por el Grado</strong></td>
+              <td><strong>Principal</strong></td>
+              <td>Atiende a la fase de consumación directa del delito.</td>
+            </tr>
+            <tr>
+              <td><strong>Accesoria</strong></td>
+              <td>Atiende a los actos encaminados a su preparación.</td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>Por la Calidad</strong></td>
+              <td><strong>Moral (Psíquica)</strong></td>
+              <td>Comprende la inducción (determinación, provocación, mandato, orden, coacción, consejo, asociación); atiende al carácter psíquico del aporte al autor principal.</td>
+            </tr>
+            <tr>
+              <td><strong>Física (Material)</strong></td>
+              <td>Implica un acto de ejecución de carácter material prestado al autor.</td>
+            </tr>
+            <tr>
+              <td rowspan="3"><strong>Por el Tiempo</strong></td>
+              <td><strong>Anterior</strong></td>
+              <td>Existe un acuerdo previo a la comisión del delito donde se precisa la intervención del partícipe.</td>
+            </tr>
+            <tr>
+              <td><strong>Concomitante</strong></td>
+              <td>La ayuda se presta en el instante mismo de la ejecución material del hecho.</td>
+            </tr>
+            <tr>
+              <td><strong>Posterior</strong></td>
+              <td>Comprende actos ejecutados después del evento criminal, pero mediando acuerdo previo anterior.</td>
+            </tr>
+            <tr>
+              <td rowspan="2"><strong>Por la Eficacia</strong></td>
+              <td><strong>Necesaria</strong></td>
+              <td>El auxilio prestado es indispensable por la naturaleza del delito para su comisión.</td>
+            </tr>
+            <tr>
+              <td><strong>No Necesaria</strong></td>
+              <td>La ayuda prestada favorece el hecho pero el delito podía cometerse sin ella.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Establecido el marco general de la <strong>participación accesoria</strong> y su tipología doctrinal, corresponde examinar la regulación concreta de sus tres figuras tipificadas: la <strong>Inducción</strong>, la <strong>Complicidad</strong> y el régimen del <strong>Encubrimiento</strong>.</p>
+    </section>
+
+    <!-- MÓDULO 5 -->
+    <section id="mod-5">
+      <h2>§ 5. Figuras Específicas de Participación e Intervención Post-Delictiva</h2>
+
+      <p>El derecho penal codificado regula de manera diferenciada las formas de colaboración punible para adecuar la sanción a la gravedad intrínseca del aporte. El <strong>Código Penal Federal mexicano (CPF)</strong> estructura la participación en su <strong>artículo 13 (fracciones V y VI)</strong> distinguiendo a quienes determinan a otros a delinquir (<strong>inductores</strong>) de quienes prestan ayuda material o psíquica (<strong>cómplices</strong>). Asimismo, la legislación reserva un tratamiento especial para las intervenciones <strong>post delictum</strong> (<strong>encubrimiento</strong>), escindiendo la ayuda posterior concertada previamente (que constituye complicidad accesoria) del encubrimiento como delito autónomo tipificado en el <strong>artículo 400 del CPF</strong>.</p>
+
+      <h3 id="sub-5-1">5.1 La Inducción (Instigación)</h3>
+
+      <p>El <strong>Código Penal Federal</strong> en su <strong>artículo 13, fracción V</strong>, define a los inductores como <strong>"los que determinen dolosamente a otro a cometer un delito"</strong>.</p>
+
+      <p>Dogmáticamente, la <strong>inducción</strong> no opera a través de un nexo de causalidad física pura, sino mediante una <strong>relación de motivación</strong>. El inductor hace surgir en el inducido los motivos que lo determinan a la comisión del delito. Históricamente, tras el advenimiento de la escuela de <strong>Hegel</strong> y la teoría de la libertad de la voluntad, la dogmática penal rechazó equiparar la inducción con la <strong>autoría intelectual</strong>, al ser imposible confundir el gobierno directo del hecho con la incitación sobre una voluntad ajena libre.</p>
+
+      <h4>La Inducción</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Determinación dolosa y directa a otra persona a cometer un delito consumado o intentado, mediante una influencia psíquica o moral adecuada (oferta de precio, recompensa, amenazas, halago de pasiones, abuso de preeminencia o patria potestad). El inductor carece del <strong>dominio del hecho</strong>.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es sembrar la semilla criminal en terreno ajeno. El inductor no sostiene el arma ni empuja el brazo del ejecutor. Su acción consiste en persuadir o pagar a alguien que estaba en paz mental para que tome por sí mismo la decisión de apretar el gatillo.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>El Sujeto A ofrece una retribución económica de 100,000 pesos al Sujeto B para que le prenda fuego a la bodega de un competidor comercial. El Sujeto B, seducido por el dinero ofrecido, acepta la propuesta y quema el inmueble. A es <strong>inductor</strong>.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <ul>
+          <li><strong>Frente al Omnimodo Facturus:</strong> No hay inducción si la persona ya estaba resuelta a cometer el delito específico.</li>
+          <li><strong>Frente a la Provocación:</strong> La inducción es personal, directa y abierta. La provocación requiere el empleo de medios públicos (imprenta, discursos dirigidos a un número indeterminado de personas) con un carácter genérico.</li>
+          <li><strong>Impunidad de la Tentativa de Inducción / Proposición:</strong> Si la inducción es encubierta o no va seguida por el inicio de la ejecución del delito por parte del inducido, resulta impune. No se castiga como proposición criminal porque el inductor no está dispuesto a cometer el delito por sí mismo, sino a que lo cometa otro.</li>
+        </ul>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> El Inductor A convence dolosamente a B para que le robe el reloj a V sin usar violencia. Durante el atraco, B decide voluntariamente golpear salvajemente a V causándole lesiones graves y además ingresa a robar a su domicilio. ¿Cómo se resuelve la responsabilidad de A ante los excesos de B según <strong>Jescheck</strong>?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> A no responde por el exceso cualitativo (el robo al domicilio), y responde únicamente por el delito determinado (robo simple) respecto del exceso cuantitativo (las lesiones).</li>
+          <li><strong>Fundamentación Dogmática:</strong> Jescheck distingue el <strong>exceso cualitativo</strong> (cometer un hecho distinto al determinado) del <strong>exceso cuantitativo</strong> (hacer más de lo que pretendía el inductor). En el exceso cualitativo, la responsabilidad recae de forma exclusiva en el inducido. En el cuantitativo, la imputación al inductor se limita al marco estricto del dolo de determinación.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto señala que "en el caso de excesos en la inducción... responde a título personal y único el inducido", citando la distinción de Jescheck entre exceso cualitativo (hecho distinto) y exceso cuantitativo (hacer más de lo pretendido).</li>
+        </ol>
+      </div>
+
+      <h3 id="sub-5-2">5.2 La Complicidad (Primaria y Secundaria)</h3>
+
+      <p>La <strong>complicidad</strong> se contempla en el <strong>artículo 13 del Código Penal Federal</strong>:</p>
+
+      <ul>
+        <li><strong>Fracción V (Complicidad Primaria):</strong> Prestar ayuda o auxilio doloso a otro para la comisión de un delito (actos anteriores o simultáneos, incluyendo actos preparatorios).</li>
+        <li><strong>Fracción VI (Complicidad Secundaria):</strong> Auxiliar al delincuente con posterioridad a la ejecución del delito, en cumplimiento de una promesa anterior al hecho.</li>
+      </ul>
+
+      <!-- Diagrama Visual: Complicidad -->
+      <div class="diagram-wrap">
+        <div class="diagram-root">COMPLICIDAD (Art. 13 CPF)</div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-cols-2">
+          <div class="diagram-node">
+            <span class="diagram-node-title">Complicidad Primaria (Art. 13, Fracc. V CPF)</span>
+            <ul>
+              <li>Actos anteriores o simultáneos (físicos o psíquicos).</li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Complicidad Secundaria (Art. 13, Fracc. VI CPF)</span>
+            <ul>
+              <li>Auxilio posterior a la ejecución <strong>MEDIANDO promesa anterior</strong> al delito.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p>El auxilio prestado por el cómplice puede manifestarse como:</p>
+
+      <ul>
+        <li><strong>Complicidad Física:</strong> Aportación de hechos y medios materiales.</li>
+        <li><strong>Complicidad Psíquica:</strong> Prestación de consejos o sugerencias que fortalecen la voluntad de actuar en el autor principal.</li>
+      </ul>
+
+      <p>En el debate sobre el nexo entre el auxilio y el resultado, la <strong>Teoría de la Elevación del Riesgo</strong> sostiene que se puede prescindir de la causalidad, concibiendo la complicidad como un delito de peligro que eleva las probabilidades del resultado. No obstante, <strong>Jescheck</strong> refuta esta postura y exige mantener de forma estricta la exigencia de la <strong>causalidad</strong>; de lo contrario, la complicidad se convertiría en un delito autónomo de favorecimiento y conduciría al absurdo dogmático de sancionar la <strong>"complicidad intentada"</strong>.</p>
+
+      <h4>La Complicidad</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Cooperación o auxilio doloso prestado en la realización del hecho antijurídico ajeno mediante actos anteriores, simultáneos o posteriores (estos últimos supeditados a una promesa previa). El cómplice favorece la realización del suceso sin decidir ni detentar el control del "sí" y el "cómo" de la ejecución (<strong>Muñoz Conde</strong>).</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es el asistente de escenografía. No actúa en la escena ni dirige la producción; su función consiste en dejar la puerta de la escenografía abierta la noche previa o entregar las llaves de utilería para que el actor protagónico ejecute la escena.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>El Sujeto A trabaja como empleado en un almacén. Sabiendo que el Sujeto B planea robar el establecimiento a medianoche, A desactiva los sensores de la alarma principal antes de salir de su turno para facilitar el ingreso de B.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <ul>
+          <li><strong>Complicidad vs. Autoría:</strong> El cómplice no decide la ejecución del hecho (carece del dominio del acto).</li>
+          <li><strong>Complicidad Secundaria vs. Encubrimiento:</strong> La complicidad secundaria (<strong>Frac. VI, Art. 13 CPF</strong>) exige que el auxilio posterior sea en cumplimiento de una promesa anterior. Si el auxilio posterior se presta sin promesa previa, se tipifica como <strong>encubrimiento (Art. 400 CPF)</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Un individuo presta por mera negligencia (imprudencia) una herramienta a un tercero, sin saber que este la usará para cometer un robo. ¿Es punible la "complicidad culposa"? Asimismo, ¿es punible la "tentativa de complicidad"?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> La complicidad culposa es penalmente impune en nuestro sistema, al exigirse dolo; la tentativa de complicidad es dogmáticamente inaceptable.</li>
+          <li><strong>Fundamentación Dogmática:</strong> La complicidad exige la contribución dolosa en el hecho doloso de otro. La ayuda imprudente es impune (salvo que configure autoría mediata). Asimismo, conforme a Jescheck, concebir la complicidad prescindiendo de la causalidad o admitiendo la tentativa transformaría la participación en un delito autónomo de favorecimiento, lo cual vulnera la accesoriedad.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> La fuente señala que la complicidad "resulta en este caso impune cuando se realiza vía la culpa" y añade que Jescheck defiende mantener la causalidad pues lo contrario conduciría a "la punición de complicidad intentada".</li>
+        </ol>
+      </div>
+
+      <h3 id="sub-5-3">5.3 El Encubrimiento y su Naturaleza en el Código Penal Federal</h3>
+
+      <p>El <strong>encubrimiento</strong> genera un debate dogmático sobre si debe catalogarse como una forma de participación <strong>post delictum</strong> o como un <strong>delito autónomo</strong>. <strong>Castellanos Tena</strong> resuelve la aparente antinomia entre el <strong>artículo 13</strong> y el <strong>artículo 400 del Código Penal Federal</strong> mediante la siguiente distinción:</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-title">Con Acuerdo o Promesa PREVIO al Delito</span>
+          <p>El comportamiento posterior constituye <strong>Participación a título de Complicidad</strong> (<strong>Art. 13, Fracción VI CPF</strong>).</p>
+        </div>
+        <div class="card">
+          <span class="card-title">SIN Acuerdo ni Promesa Previa</span>
+          <p>El comportamiento posterior se excluye de la participación y se configura como el <strong>Delito Autónomo de Encubrimiento</strong> (<strong>Art. 400 CPF</strong>).</p>
+        </div>
+      </div>
+
+      <h4>Supuestos Legales del Artículo 400 del CPF</h4>
+
+      <p>El <strong>Código Penal Federal</strong> contempla cinco supuestos taxativos de encubrimiento autónomo:</p>
+
+      <ol>
+        <li><strong>Ánimo de Lucro / Recepción Ilícita:</strong> Adquirir, recibir u ocultar el producto de un delito a sabiendas de su origen ilícito, con ánimo de lucro, después de su ejecución y sin haber participado en él. (Nota: Si se recibió la cosa sin tomar las precauciones indispensables para asegurarse de la legítima disposición, la pena se disminuye hasta en una mitad).</li>
+        <li><strong>Auxilio Posterior sin Acuerdo Previo:</strong> Prestar auxilio o cooperación de cualquier especie al autor con conocimiento del hecho, por acuerdo posterior a la ejecución.</li>
+        <li><strong>Ocultamiento del Responsable u Objetos:</strong> Ocultar o favorecer el ocultamiento del responsable del delito, o de los efectos, objetos o instrumentos del mismo, o impedir que se averigüe.</li>
+        <li><strong>Omisión de Auxilio a la Autoridad:</strong> Requerido por las autoridades, no dar auxilio para la investigación de los delitos o la persecución de los delincuentes.</li>
+        <li><strong>Omisión de Impedir Delitos:</strong> No procurar, por los medios lícitos a su alcance y sin riesgo personal, impedir la consumación de los delitos que sabe se van a cometer o se están cometiendo.</li>
+      </ol>
+
+      <h4>Excepciones Legales (Excusas Absolutorias)</h4>
+
+      <p>El <strong>Código Penal Federal</strong> contempla dos permisiones o <strong>excusas absolutorias</strong> que impiden castigar por encubrimiento a ciertos sujetos:</p>
+
+      <!-- Diagrama Visual: Excusas Absolutorias -->
+      <div class="diagram-wrap">
+        <div class="diagram-root">EXCUSAS ABSOLUTORIAS (Art. 400 CPF)</div>
+        <div class="diagram-connector">↓</div>
+        <div class="diagram-cols-2">
+          <div class="diagram-node">
+            <span class="diagram-node-title">Parentesco y Nexo Familiar</span>
+            <ul>
+              <li>Ascendientes y descendientes (consanguíneos o afines)</li>
+              <li>Cónyuge, concubina/rio</li>
+              <li>Colaterales por consanguinidad hasta el <strong>4° GRADO</strong></li>
+              <li>Colaterales por afinidad hasta el <strong>2° GRADO</strong></li>
+            </ul>
+          </div>
+          <div class="diagram-node">
+            <span class="diagram-node-title">Vínculo Afectivo o Noble</span>
+            <ul>
+              <li>Ligado por amor, respeto, gratitud o estrecha amistad derivados de <strong>MOTIVOS NOBLES</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p>Las excusas absolutorias por parentesco o afecto aplican exclusivamente para:</p>
+
+      <ul>
+        <li>La <strong>primera parte de la Fracción III del Art. 400</strong>: El ocultamiento directo del responsable del delito, o de los efectos, objetos o instrumentos del mismo. Atención dogmática: quedan fuera de la excusa el favorecimiento de ocultar y el impedir que se averigüe.</li>
+        <li>La <strong>Fracción IV del Art. 400</strong>: La omisión de prestar auxilio requerido por las autoridades para la investigación o persecución.</li>
+      </ul>
+
+      <h4>El Encubrimiento</h4>
+
+      <div class="box-def">
+        <span class="box-label">Concepto Técnico</span>
+        <p>Tipo penal autónomo (o participación si medió promesa previa) configurado por la intervención posterior a la consumación de un hecho punible, orientada al provecho lucrativo, la prestación de auxilio post-ejecutivo no concertado, la ocultación del responsable o huellas, o la omisión de auxilio y prevención a las autoridades.</p>
+      </div>
+
+      <p><strong>Traducción Didáctica:</strong> Es el limpiador de huellas. El fuego del delito ya se apagó por completo y el autor cometió el crimen. El encubridor aparece cuando todo terminó, ya sea para comprar el botín quemado a precio regalado o para ocultar al delincuente para que la autoridad no lo localice.</p>
+
+      <div class="box-caso">
+        <span class="box-label">Caso Práctico de la Vida Real</span>
+        <p>Un sujeto se entera de que un desconocido acaba de asaltar una joyería. Sin haber hablado jamás con el ladrón antes del atraco, el sujeto le ofrece 2,000 pesos por un reloj de oro valorado en 50,000 pesos sabiendo su origen ilícito, comprándolo en ese instante. Aplica la <strong>Fracción I del artículo 400 del CPF</strong>.</p>
+      </div>
+
+      <div class="box-clave">
+        <span class="box-label">Diferenciación Clave</span>
+        <p><strong>Encubrimiento con Ánimo de Lucro (Frac. I) vs. Excusa Absolutoria:</strong> Si un familiar (hijo o cónyuge) oculta directamente al delincuente o sus cosas sin cobrar nada (<strong>Frac. III, 1ª parte</strong>), está protegido por la excusa absolutoria y <strong>NO</strong> se le sanciona. Sin embargo, si el familiar compra las cosas robadas con ánimo de lucro (<strong>Frac. I</strong>), la excusa absolutoria <strong>NO APLICA</strong> y debe ser sancionado penalmente.</p>
+      </div>
+
+      <div class="box-alerta">
+        <span class="box-label">Pregunta Trampa de Examen</span>
+        <p><strong>Pregunta:</strong> Un hermano (pariente colateral en 2° grado por consanguinidad) adquiere para sí con ánimo de lucro, a sabiendas de su procedencia ilícita, el vehículo que su hermano acaba de hurtar. Al ser procesado por el <strong>artículo 400, fracción I del CPF</strong>, la defensa invoca la excusa absolutoria por parentesco. ¿Es procedente la excusa absolutoria?</p>
+        <ol>
+          <li><strong>Respuesta Directa:</strong> No, la excusa absolutoria es improcedente; el hermano debe ser sancionado penalmente.</li>
+          <li><strong>Fundamentación Dogmática:</strong> Las excusas absolutorias por parentesco en el artículo 400 del CPF se limitan de forma taxativa a la primera parte de la Fracción III (ocultamiento directo del responsable o de los objetos) y a la Fracción IV (no dar auxilio requerido por la autoridad). No se extienden al supuesto de encubrimiento por ánimo de lucro de la Fracción I.</li>
+          <li><strong>Citación Explícita de la Fuente:</strong> El texto señala que las permisiones que impiden la presencia del encubrimiento "se refieren únicamente a lo dispuesto en la primera parte del artículo 400, fracción III... y el segundo caso alude al carácter de encubridor... cuando requerido por las autoridades, no dé auxilio", excluyendo la Fracción I.</li>
+        </ol>
+      </div>
+
+      <h4>Reglas de Punibilidad del Encubrimiento según el CPF</h4>
+
+      <p>El juzgador cuenta con dos alternativas legales para imponer la pena por encubrimiento:</p>
+
+      <ol>
+        <li>Imponer <strong>hasta dos terceras partes de la pena</strong> que le correspondería al autor principal del delito (haciendo constar en sentencia las razones de graduación conforme a la naturaleza del hecho y circunstancias personales).</li>
+        <li>Imponer la sanción autónoma prevista directamente en el <strong>artículo 400 del CPF</strong>: de <strong>tres meses a tres años de prisión</strong> y de <strong>15 a 60 días multa</strong>.</li>
+      </ol>
+
+      <h4>Regla Nemotécnica para Exámenes de Excelencia</h4>
+
+      <div class="box-ok">
+        <span class="box-label">Regla Nemotécnica del Control Dogmático (D-A-P-E)</span>
+        <p>La dogmática de la autoría y la participación exige un análisis en cascada riguroso. Para resolver cualquier caso práctico o reactivo de examen, el estudiante debe aplicar la <strong>Regla Nemotécnica del Control Dogmático (D-A-P-E)</strong>:</p>
+        <ul>
+          <li><strong>Dominio del Hecho (D):</strong> Evalúe primero si el sujeto sostiene el control del sí y el cómo del hecho en un delito doloso. Si lo tiene por sí mismo, es <strong>Autor Directo</strong>; si lo tiene subordinando a un instrumento, es <strong>Autor Mediato</strong>; si lo comparte en plano horizontal por división de funciones bajo un mutuo acuerdo, es <strong>Coautor</strong>.</li>
+          <li><strong>Accesoriedad (A):</strong> Si el sujeto no tiene el dominio del hecho, verifique si su aporte es dependiente de un hecho principal antijurídico doloso. Sin hecho principal antijurídico del autor, la participación es impune.</li>
+          <li><strong>Psique o Materialidad (P):</strong> Si es partícipe, determine si provocó la resolución criminal en el autor (<strong>Inducción - Art. 13 Fracc. V</strong>) o si prestó auxilio secundario material o moral (<strong>Complicidad - Art. 13 Fracc. V y VI</strong>).</li>
+          <li><strong>Examen Temporo-Pactual (E):</strong> Si la ayuda fue posterior a la consumación, verifique el pacto: si hubo promesa anterior, es <strong>Complicidad Secundaria (Art. 13 Fracc. VI)</strong>; si NO hubo acuerdo ni promesa anterior, es <strong>Delito Autónomo de Encubrimiento (Art. 400 CPF)</strong>, donde deberá revisar si opera alguna excusa absolutoria por parentesco o afecto (limitada estrictamente a la primera parte de la Fracc. III y a la Fracc. IV).</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const btnOpen = document.getElementById('btnOpenDrawer');
+      const btnClose = document.getElementById('btnCloseDrawer');
+      const drawer = document.getElementById('tocDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const btnPdf = document.getElementById('btnPrintPdf');
+      const tocLinks = drawer.querySelectorAll('a');
+
+      function openDrawer() {
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      btnOpen.addEventListener('click', openDrawer);
+      btnClose.addEventListener('click', closeDrawer);
+      overlay.addEventListener('click', closeDrawer);
+
+      tocLinks.forEach(function (link) {
+        link.addEventListener('click', closeDrawer);
+      });
+
+      btnPdf.addEventListener('click', function () {
+        closeDrawer();
+        window.print();
+      });
+    })();
+  </script>
+
+</body>
+</html>
